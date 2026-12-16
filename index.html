@@ -155,7 +155,7 @@
 
       map.addSource('ProjectArea6', {
         type: 'geojson',
-        data: 'https://aerialsurveysnz.github.io/AIDash_2026/Data/PowerCo_Priority1_2026%20-%20Project_Area.geojson'
+        data: 'https://aerialsurveysnz.github.io/Southland_Rural_Imagery_2026_2027/Data/Southland_Rural_Imagery_2026_2027%20-%20Project_Area.geojson'
       });
 
       map.addLayer({
@@ -163,14 +163,14 @@
         type: 'fill',
         source: 'ProjectArea6',
         paint: {
-          'fill-color': 'Pink',
+          'fill-color': 'Orange',
           'fill-opacity': 0.5
         }
       });
 
       map.addSource('CoverageSource6', {
         type: 'geojson',
-        data: 'https://aerialsurveysnz.github.io/AIDash_2026/Data/PowerCo_Priority1_2026%20-%20Captured_Area.geojson'
+        data: 'https://aerialsurveysnz.github.io/Southland_Rural_Imagery_2026_2027/Data/Southland_Rural_Imagery_2026_2027%20-%20Captured_Area.geojson'
       });
 
       map.addLayer({
@@ -179,13 +179,13 @@
         source: 'CoverageSource6',
         paint: {
           'fill-color': '#FF0000',
-          'fill-opacity': 0.5
+          'fill-opacity': 0.0
         }
       });
 
       map.addSource('ProjectCentre6', {
         type: 'geojson',
-        data: 'https://aerialsurveysnz.github.io/AIDash_2026/Data/PowerCo_Priority1_2026%20-%20Imagery_Centres.geojson'
+        data: 'https://aerialsurveysnz.github.io/Southland_Rural_Imagery_2026_2027/Data/Southland_Rural_Imagery_2026_2027%20-%20Imagery_Centres.geojson'
       });
 
       map.addLayer({
@@ -216,108 +216,13 @@
           const featureProject = featuresProject[0];
 
           const coordinates = featurePCentre.geometry.coordinates.slice();
-          const description = "<span style='color: #7FBA00;font-size: 10px;'><b>" + featureProject.properties.Proj_Name + "</b></br>" +
-            "<b>Greater Wellington RC</b></br>" +
+          const description = "<span style='color: #7FBA00;font-size: 10px;'><b>" + featurePCentre.properties.Proj_Name + "</b></br>" +
+            "<b>Southland RC</b></br>" +
             "<span style='color: black;'><b>Project/SN: </b>" + featurePCentre.properties.Project + " / SN14376</br>" +
             "<b>Sun Angle: </b> 35 Degrees</br>" +
             "<b>Tide: </b> 3 hrs +- low tide</br>" +
             "<b>Imagery GSD: </b>" + featurePCentre.properties.OrthoGSD_m + "</br>" +
             //"<b>Point Density: </b>" + featurePCentre.properties.Point_Dens + "</br>" +
-            "<b>Area: </b>" + (featurePCentre.properties.Area).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 }) + " km²</br>" +
-            "<b>Captured Area: </b>" + (featureCoverage.properties.Area).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 }) + " km²</br>" +
-            "<b>Coverage To Date: </b>" + featureCoverage.properties.Percentage_Coverage + "%</b></br>";
-
-          var popupContent = document.createElement('div');
-          popupContent.innerHTML = description;
-
-          var popup = new mapboxgl.Popup({ closeOnClick: true })
-            .setLngLat(coordinates)
-            .setDOMContent(popupContent)
-            .addTo(map);
-        }
-      });
-
-      map.on('mouseenter', 'PCentre', function () {
-        map.getCanvas().style.cursor = 'pointer';
-      });
-
-      map.on('mouseleave', 'PCentre', function () {
-        map.getCanvas().style.cursor = '';
-      });
-    });
-
-    map.on('load', function () {
-      // Add your sources and layers here...
-
-      map.addSource('ProjectArea7', {
-        type: 'geojson',
-        data: 'https://aerialsurveysnz.github.io/AIDash_2026/Data/PowerCo_BOP_P2_2026%20-%20Project_Area.geojson'
-      });
-
-      map.addLayer({
-        id: 'ProjectLayer7',
-        type: 'fill',
-        source: 'ProjectArea7',
-        paint: {
-          'fill-color': 'Blue',
-          'fill-opacity': 0.5
-        }
-      });
-
-      map.addSource('CoverageSource7', {
-        type: 'geojson',
-        data: 'https://aerialsurveysnz.github.io/AIDash_2026/Data/PowerCo_BOP_P2_2026%20-%20Captured_Area.geojson'
-      });
-
-      map.addLayer({
-        id: 'CoverageLayer7',
-        type: 'fill',
-        source: 'CoverageSource7',
-        paint: {
-          'fill-color': '#FF0000',
-          'fill-opacity': 0.0
-        }
-      });
-
-      map.addSource('ProjectCentre7', {
-        type: 'geojson',
-        data: 'https://aerialsurveysnz.github.io/AIDash_2026/Data/PowerCo_BOP_P2_2026%20-%20Imagery_Centres.geojson'
-      });
-
-      map.addLayer({
-        id: 'PCentre7',
-        type: 'circle',
-        source: 'ProjectCentre7',
-        paint: {
-          'circle-radius': [
-            'interpolate',
-            ['exponential', 1.10],
-            ['zoom'],
-            0,
-            0.5,
-            19,
-            15
-          ],
-          'circle-color': 'white'
-        }
-      });
-      map.on('click', 'ProjectLayer7',function () {
-        const featuresPCentre = map.queryRenderedFeatures({ layers: ['PCentre7'] });
-        const featuresCoverage = map.queryRenderedFeatures({ layers: ['CoverageLayer7'] });
-        const featuresProject = map.queryRenderedFeatures({ layers: ['ProjectLayer7'] });
-
-        if (featuresPCentre.length > 0 && featuresProject.length > 0) {
-          const featurePCentre = featuresPCentre[0];
-          const featureCoverage = featuresCoverage[0];
-          const featureProject = featuresProject[0];
-
-          const coordinates = featurePCentre.geometry.coordinates.slice();
-          const description = "<span style='color: #7FBA00;font-size: 10px;'><b>" + featurePCentre.properties.Proj_Name + "</b></br>" +
-            "<b>AIDash</b></br>" +
-            "<span style='color: black;'><b>Project/SN: </b>" + featurePCentre.properties.Project + " / SN14495</br>" +
-            "<b>Sun Angle: </b> 25 Degrees</br>" +
-            "<b>Tide: </b> N/A</br>" +
-            "<b>Imagery GSD: </b>" + featurePCentre.properties.OrthoGSD_m + "</br>" +
             "<b>Area: </b>" + (featureProject.properties.Area).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 }) + " km²</br>" +
             "<b>Captured Area: </b>" + (featureCoverage.properties.Area).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 }) + " km²</br>" +
             "<b>Coverage To Date: </b>" + featureCoverage.properties.Percentage_Coverage + "%</b></br>";
@@ -341,292 +246,11 @@
       });
     });
 
-    map.on('load', function () {
-      // Add your sources and layers here...
-
-      map.addSource('ProjectArea8', {
-        type: 'geojson',
-        data: 'https://aerialsurveysnz.github.io/AIDash_2026/Data/PowerCo_Tar_P2_2026%20-%20Project_Area.geojson'
-      });
-
-      map.addLayer({
-        id: 'ProjectLayer8',
-        type: 'fill',
-        source: 'ProjectArea8',
-        paint: {
-          'fill-color': 'Blue',
-          'fill-opacity': 0.5
-        }
-      });
-
-      map.addSource('CoverageSource8', {
-        type: 'geojson',
-        data: 'https://aerialsurveysnz.github.io/AIDash_2026/Data/PowerCo_Tar_P2_2026%20-%20Captured_Area.geojson'
-      });
-
-      map.addLayer({
-        id: 'CoverageLayer8',
-        type: 'fill',
-        source: 'CoverageSource8',
-        paint: {
-          'fill-color': '#FF0000',
-          'fill-opacity': 0.0
-        }
-      });
-
-      map.addSource('ProjectCentre8', {
-        type: 'geojson',
-        data: 'https://aerialsurveysnz.github.io/AIDash_2026/Data/PowerCo_Tar_P2_2026%20-%20Imagery_Centres.geojson'
-      });
-
-      map.addLayer({
-        id: 'PCentre8',
-        type: 'circle',
-        source: 'ProjectCentre8',
-        paint: {
-          'circle-radius': [
-            'interpolate',
-            ['exponential', 1.10],
-            ['zoom'],
-            0,
-            0.5,
-            19,
-            15
-          ],
-          'circle-color': 'white'
-        }
-      });
-      map.on('click','ProjectLayer8', function () {
-        const featuresPCentre = map.queryRenderedFeatures({ layers: ['PCentre8'] });
-        const featuresCoverage = map.queryRenderedFeatures({ layers: ['CoverageLayer8'] });
-        const featuresProject = map.queryRenderedFeatures({ layers: ['ProjectLayer8'] });
-
-        if (featuresPCentre.length > 0 && featuresProject.length > 0) {
-          const featurePCentre = featuresPCentre[0];
-          const featureCoverage = featuresCoverage[0];
-          const featureProject = featuresProject[0];
-
-          const coordinates = featurePCentre.geometry.coordinates.slice();
-          const description = "<span style='color: #7FBA00;font-size: 10px;'><b>" + featurePCentre.properties.Proj_Name + "</b></br>" +
-            "<b>AIDash</b></br>" +
-            "<span style='color: black;'><b>Project/SN: </b>" + featurePCentre.properties.Project + " / SN14497</br>" +
-            "<b>Sun Angle: </b> 25 Degrees</br>" +
-            "<b>Tide: </b> N/A</br>" +
-            "<b>Imagery GSD: </b>" + featurePCentre.properties.OrthoGSD_m + "</br>" +
-            "<b>Area: </b>" + (featureProject.properties.Area).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 }) + " km²</br>" +
-            "<b>Captured Area: </b>" + (featureCoverage.properties.Area).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 }) + " km²</br>" +
-            "<b>Coverage To Date: </b>" + featureCoverage.properties.Percentage_Coverage + "%</b></br>";
-
-          var popupContent = document.createElement('div');
-          popupContent.innerHTML = description;
-
-          var popup = new mapboxgl.Popup({ closeOnClick: true })
-            .setLngLat(coordinates)
-            .setDOMContent(popupContent)
-            .addTo(map);
-        }
-      });
-
-      map.on('mouseenter', 'PCentre', function () {
-        map.getCanvas().style.cursor = 'pointer';
-      });
-
-      map.on('mouseleave', 'PCentre', function () {
-        map.getCanvas().style.cursor = '';
-      });
-    });
+    
 
 
-    map.on('load', function () {
-      // Add your sources and layers here...
 
-      map.addSource('ProjectArea9', {
-        type: 'geojson',
-        data: 'https://aerialsurveysnz.github.io/AIDash_2026/Data/PowerCo_Hor_P2_2026%20-%20Project_Area.geojson'
-      });
-
-      map.addLayer({
-        id: 'ProjectLayer9',
-        type: 'fill',
-        source: 'ProjectArea9',
-        paint: {
-          'fill-color': 'Blue',
-          'fill-opacity': 0.5
-        }
-      });
-
-      map.addSource('CoverageSource9', {
-        type: 'geojson',
-        data: 'https://aerialsurveysnz.github.io/AIDash_2026/Data/PowerCo_Hor_P2_2026%20-%20Captured_Area.geojson'
-      });
-
-      map.addLayer({
-        id: 'CoverageLayer9',
-        type: 'fill',
-        source: 'CoverageSource9',
-        paint: {
-          'fill-color': '#FF0000',
-          'fill-opacity': 0.0
-        }
-      });
-
-      map.addSource('ProjectCentre9', {
-        type: 'geojson',
-        data: 'https://aerialsurveysnz.github.io/AIDash_2026/Data/PowerCo_Hor_P2_2026%20-%20Imagery_Centres.geojson'
-      });
-
-      map.addLayer({
-        id: 'PCentre9',
-        type: 'circle',
-        source: 'ProjectCentre9',
-        paint: {
-          'circle-radius': [
-            'interpolate',
-            ['exponential', 1.10],
-            ['zoom'],
-            0,
-            0.5,
-            19,
-            15
-          ],
-          'circle-color': 'white'
-        }
-      });
-      map.on('click','ProjectLayer9', function () {
-        const featuresPCentre = map.queryRenderedFeatures({ layers: ['PCentre9'] });
-        const featuresCoverage = map.queryRenderedFeatures({ layers: ['CoverageLayer9'] });
-        const featuresProject = map.queryRenderedFeatures({ layers: ['ProjectLayer9'] });
-
-        if (featuresPCentre.length > 0 && featuresProject.length > 0) {
-          const featurePCentre = featuresPCentre[0];
-          const featureCoverage = featuresCoverage[0];
-          const featureProject = featuresProject[0];
-
-          const coordinates = featurePCentre.geometry.coordinates.slice();
-          const description = "<span style='color: #7FBA00;font-size: 10px;'><b>" + featurePCentre.properties.Proj_Name + "</b></br>" +
-            "<b>AIDash</b></br>" +
-            "<span style='color: black;'><b>Project/SN: </b>" + featurePCentre.properties.Project + " / SN14496</br>" +
-            "<b>Sun Angle: </b> 25 Degrees</br>" +
-            "<b>Tide: </b> N/A</br>" +
-            "<b>Imagery GSD: </b>" + featurePCentre.properties.OrthoGSD_m + "</br>" +
-            "<b>Area: </b>" + (featureProject.properties.Area).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 }) + " km²</br>" +
-            "<b>Captured Area: </b>" + (featureCoverage.properties.Area).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 }) + " km²</br>" +
-            "<b>Coverage To Date: </b>" + featureCoverage.properties.Percentage_Coverage + "%</b></br>";
-
-          var popupContent = document.createElement('div');
-          popupContent.innerHTML = description;
-
-          var popup = new mapboxgl.Popup({ closeOnClick: true })
-            .setLngLat(coordinates)
-            .setDOMContent(popupContent)
-            .addTo(map);
-        }
-      });
-
-      map.on('mouseenter', 'PCentre', function () {
-        map.getCanvas().style.cursor = 'pointer';
-      });
-
-      map.on('mouseleave', 'PCentre', function () {
-        map.getCanvas().style.cursor = '';
-      });
-    });
-
-
-    map.on('load', function () {
-      // Add your sources and layers here...
-
-      map.addSource('ProjectArea10', {
-        type: 'geojson',
-        data: 'https://aerialsurveysnz.github.io/AIDash_2026/Data/PowerCo_Well_P2_2026%20-%20Project_Area.geojson'
-      });
-
-      map.addLayer({
-        id: 'ProjectLayer10',
-        type: 'fill',
-        source: 'ProjectArea10',
-        paint: {
-          'fill-color': 'Blue',
-          'fill-opacity': 0.5
-        }
-      });
-
-      map.addSource('CoverageSource10', {
-        type: 'geojson',
-        data: 'https://aerialsurveysnz.github.io/AIDash_2026/Data/PowerCo_Well_P2_2026%20-%20Captured_Area.geojson'
-      });
-
-      map.addLayer({
-        id: 'CoverageLayer10',
-        type: 'fill',
-        source: 'CoverageSource10',
-        paint: {
-          'fill-color': '#FF0000',
-          'fill-opacity': 0.0
-        }
-      });
-
-      map.addSource('ProjectCentre10', {
-        type: 'geojson',
-        data: 'https://aerialsurveysnz.github.io/AIDash_2026/Data/PowerCo_Well_P2_2026%20-%20Imagery_Centres.geojson'
-      });
-
-      map.addLayer({
-        id: 'PCentre10',
-        type: 'circle',
-        source: 'ProjectCentre10',
-        paint: {
-          'circle-radius': [
-            'interpolate',
-            ['exponential', 1.10],
-            ['zoom'],
-            0,
-            0.5,
-            110,
-            15
-          ],
-          'circle-color': 'white'
-        }
-      });
-      map.on('click', function () {
-        const featuresPCentre = map.queryRenderedFeatures({ layers: ['PCentre10'] });
-        const featuresCoverage = map.queryRenderedFeatures({ layers: ['CoverageLayer10'] });
-        const featuresProject = map.queryRenderedFeatures({ layers: ['ProjectLayer10'] });
-
-        if (featuresPCentre.length > 0 && featuresProject.length > 0) {
-          const featurePCentre = featuresPCentre[0];
-          const featureCoverage = featuresCoverage[0];
-          const featureProject = featuresProject[0];
-
-          const coordinates = featurePCentre.geometry.coordinates.slice();
-          const description = "<span style='color: #7FBA00;font-size: 10px;'><b>" + featurePCentre.properties.Proj_Name + "</b></br>" +
-            "<b>AIDash</b></br>" +
-            "<span style='color: black;'><b>Project/SN: </b>" + featurePCentre.properties.Project + " / SN14498</br>" +
-            "<b>Sun Angle: </b> 25 Degrees</br>" +
-            "<b>Tide: </b> N/A</br>" +
-            "<b>Imagery GSD: </b>" + featurePCentre.properties.OrthoGSD_m + "</br>" +
-            "<b>Area: </b>" + (featureProject.properties.Area).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 }) + " km²</br>" +
-            "<b>Captured Area: </b>" + (featureCoverage.properties.Area).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 }) + " km²</br>" +
-            "<b>Coverage To Date: </b>" + featureCoverage.properties.Percentage_Coverage + "%</b></br>";
-
-          var popupContent = document.createElement('div');
-          popupContent.innerHTML = description;
-
-          var popup = new mapboxgl.Popup({ closeOnClick: true })
-            .setLngLat(coordinates)
-            .setDOMContent(popupContent)
-            .addTo(map);
-        }
-      });
-
-      map.on('mouseenter', 'PCentre', function () {
-        map.getCanvas().style.cursor = 'pointer';
-      });
-
-      map.on('mouseleave', 'PCentre', function () {
-        map.getCanvas().style.cursor = '';
-      });
-    });
+ 
 
 
     
@@ -724,6 +348,8 @@
         map.getCanvas().style.cursor = '';
       });
     });
+
+
 
   </script>
 </body>
